@@ -26,7 +26,7 @@ export default async function ProjectPage({
   return (
     <div id="top" className="flex w-full flex-col">
       <Nav />
-      <div className="mx-auto flex w-full max-w-4xl flex-col gap-16 px-6 py-16 sm:px-12 lg:px-16 lg:py-20">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 py-16 sm:px-12 lg:px-16 lg:py-20">
         <Link
           href="/#work"
           className="label w-fit text-base text-current/45 transition-colors hover:text-current"
@@ -59,14 +59,14 @@ export default async function ProjectPage({
           </a>
         </header>
 
-        <div className="flex flex-col gap-14">
-          <CaseStudySection index={0} label="Problem">
+        <div className="flex flex-col">
+          <CaseStudySection id="problem" index={0} label="Problem">
             {project.caseStudy.problem}
           </CaseStudySection>
-          <CaseStudySection index={1} label="Approach">
+          <CaseStudySection id="approach" index={1} label="Approach">
             {project.caseStudy.approach}
           </CaseStudySection>
-          <CaseStudySection index={2} label="Outcome">
+          <CaseStudySection id="outcome" index={2} label="Outcome">
             {project.caseStudy.outcome}
           </CaseStudySection>
         </div>

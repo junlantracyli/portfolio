@@ -31,6 +31,15 @@ export default function Footer() {
           </motion.a>
           <motion.a
             {...tapScale}
+            href="https://github.com/junlantracyli"
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-current"
+          >
+            GitHub
+          </motion.a>
+          <motion.a
+            {...tapScale}
             href="#top"
             className="transition-colors hover:text-current"
           >

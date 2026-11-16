@@ -1,12 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 export default function CaseStudySection({
+  id,
   index,
   label,
   children,
 }: {
+  id: string;
   index: number;
   label: string;
   children: string;
@@ -14,19 +14,30 @@ export default function CaseStudySection({
   const paragraphs = children.split("\n\n");
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.4, delay: index * 0.06, ease: "easeOut" }}
-      className="flex flex-col gap-4"
+    <section
+      id={id}
+      className="relative scroll-mt-24"
+      style={{
+        height: "210vh",
+        marginTop: index === 0 ? 0 : "calc(-1 * (100vh - 7rem))",
+      }}
     >
-      <p className="label text-base text-current/45">{label}</p>
-      <div className="flex flex-col gap-4 text-xl leading-relaxed text-current/70">
-        {paragraphs.map((paragraph, i) => (
-          <p key={i}>{paragraph}</p>
-        ))}
+      <div
+        className="sticky top-24 flex flex-col gap-8 overflow-y-auto rounded-[2rem] border border-current/10 bg-background p-10 shadow-2xl sm:p-14 lg:p-20"
+        style={{ height: "calc(100vh - 7rem)", zIndex: index + 1 }}
+      >
+        <div className="flex items-center gap-6">
+          <span className="font-serif text-6xl text-primary sm:text-7xl">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <p className="label text-xl text-current/50 sm:text-2xl">{label}</p>
+        </div>
+        <div className="flex flex-col gap-6 text-2xl leading-relaxed text-current/75 sm:text-3xl">
+          {paragraphs.map((paragraph, i) => (
+            <p key={i}>{paragraph}</p>
+          ))}
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
