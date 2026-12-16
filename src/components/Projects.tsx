@@ -19,7 +19,7 @@ export default function Projects() {
           const hasCaseStudy = Boolean(project.caseStudy);
           const cardHref = hasCaseStudy
             ? `/projects/${project.id}`
-            : project.href;
+            : (project.href ?? "#");
           const CardLink = hasCaseStudy ? Link : "a";
           const cardLinkProps = hasCaseStudy
             ? { href: cardHref }
@@ -50,6 +50,11 @@ export default function Projects() {
                         fill
                         sizes="(min-width: 1024px) 800px, 100vw"
                         className="object-cover"
+                        style={
+                          "imagePosition" in project && project.imagePosition
+                            ? { objectPosition: project.imagePosition }
+                            : undefined
+                        }
                       />
                     ) : (
                       <span className="label text-base text-current/30">
@@ -83,7 +88,7 @@ export default function Projects() {
                 </CardLink>
               </motion.div>
 
-              {hasCaseStudy && (
+              {hasCaseStudy && project.href && project.linkLabel && (
                 <a
                   href={project.href}
                   target="_blank"

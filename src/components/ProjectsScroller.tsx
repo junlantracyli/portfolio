@@ -20,7 +20,7 @@ export default function ProjectsScroller() {
           const hasCaseStudy = Boolean(project.caseStudy);
           const cardHref = hasCaseStudy
             ? `/projects/${project.id}`
-            : project.href;
+            : (project.href ?? "#");
           const CardLink = hasCaseStudy ? Link : "a";
           const cardLinkProps = hasCaseStudy
             ? { href: cardHref }
@@ -47,6 +47,11 @@ export default function ProjectsScroller() {
                         fill
                         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                         className="object-cover"
+                        style={
+                          "imagePosition" in project && project.imagePosition
+                            ? { objectPosition: project.imagePosition }
+                            : undefined
+                        }
                       />
                     ) : (
                       <span className="label text-base text-current/30">
