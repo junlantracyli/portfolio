@@ -562,9 +562,23 @@ export default function VrDrumGameCaseStudy() {
               {worksNow.map((item) => (
                 <div
                   key={item.title}
-                  className="flex gap-3 border-b border-current/10 py-4 first:pt-0 last:border-0"
+                  className="flex gap-4 border-b border-current/10 py-4 first:pt-0 last:border-0"
                 >
-                  <span className="mt-1.5 h-2.5 w-2.5 flex-none rounded-full bg-primary" />
+                  <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-primary">
+                    <svg
+                      viewBox="0 0 16 16"
+                      className="h-3 w-3 text-background"
+                      fill="none"
+                    >
+                      <path
+                        d="M3 8.5L6.5 12L13 4.5"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
                   <div className="flex flex-col gap-1">
                     <b className="text-base text-current/85">{item.title}</b>
                     <p className="text-base leading-relaxed text-current/60">
@@ -584,9 +598,9 @@ export default function VrDrumGameCaseStudy() {
               {vision.map((item) => (
                 <div
                   key={item.title}
-                  className="flex gap-3 border-b border-current/10 py-4 first:pt-0 last:border-0"
+                  className="flex gap-4 border-b border-current/10 py-4 first:pt-0 last:border-0"
                 >
-                  <span className="mt-1.5 h-2.5 w-2.5 flex-none rounded-full border-2 border-primary" />
+                  <span className="mt-0.5 h-5 w-5 flex-none rounded-full border-2 border-dashed border-offset" />
                   <div className="flex flex-col gap-1">
                     <b className="text-base text-current/85">{item.title}</b>
                     <p className="text-base leading-relaxed text-current/60">
